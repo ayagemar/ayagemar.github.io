@@ -7,19 +7,24 @@
     <meta name="robots" content="noindex" />
     <title>GemAR · Record a walk</title>
     <link rel="icon" type="image/svg+xml" href="/icon.svg" />
-    <script type="module" crossorigin src="/assets/record-CH6SwCuK.js"></script>
+    <script type="module" crossorigin src="/assets/record-CHvRvMS7.js"></script>
+    <link rel="modulepreload" crossorigin href="/assets/supabase-BsAfp_Cq.js">
     <link rel="modulepreload" crossorigin href="/assets/three-CtHGB8dB.js">
-    <link rel="modulepreload" crossorigin href="/assets/fonts-Mas2dOcW.js">
+    <link rel="modulepreload" crossorigin href="/assets/fonts-CFhLcsse.js">
     <link rel="stylesheet" crossorigin href="/assets/fonts-B6NcTUGE.css">
-    <link rel="stylesheet" crossorigin href="/assets/record-Cc8FfgpP.css">
+    <link rel="stylesheet" crossorigin href="/assets/record-BpjtyNKQ.css">
   <script id="vite-plugin-pwa:register-sw" src="/registerSW.js" defer></script></head>
   <body>
     <!-- The team's recording page (src/record/main.ts, docs/06): not a part of the app, no link leads here. -->
     <main id="start" class="page">
       <h1>Record a walk</h1>
       <p>Keeps the camera's pictures and the phone's movement of one walk in one file, for the team's tests.</p>
+      <label>Building
+        <select id="place" aria-describedby="place-about"></select>
+      </label>
+      <p id="place-about" class="small"></p>
       <label>This walk is
-        <input id="name" type="text" maxlength="60" autocomplete="off" placeholder="29 m corridor, slow" />
+        <input id="name" type="text" maxlength="60" autocomplete="off" placeholder="start to class4, slow" />
       </label>
       <label id="phone-row" hidden>This phone is
         <input id="phone" type="text" maxlength="60" autocomplete="off" placeholder="Samsung A52" />
@@ -28,9 +33,9 @@
       <button id="with-camera" class="main">Record with the camera</button>
       <p id="note" class="note" role="alert" hidden></p>
       <ol>
-        <li>Hold the phone as when you follow the map.</li>
-        <li>Stand still for 5 seconds, then walk.</li>
-        <li>At each place we agreed on, stand still and tap <b>Mark</b>.</li>
+        <li>Choose the building and stand at the first place.</li>
+        <li>Hold the phone as when you follow the map and tap <b>Start</b>. Stand still for 5 seconds, tap <b>Mark</b> and the place you stand on, then walk.</li>
+        <li>At each measuring point, and at the end, the same: stand still, tap <b>Mark</b> and the place.</li>
         <li><b>Stop</b>, <b>Save the file</b>, and send it to the team.</li>
       </ol>
       <section id="kept" hidden>
@@ -45,14 +50,22 @@
       <div class="sheet">
         <p id="says" role="status"></p>
         <p id="numbers"></p>
-        <button id="mark" class="main">Mark 1</button>
-        <button id="stop">Stop</button>
+        <button id="go" class="main">Start</button>
+        <button id="back">Back</button>
+        <button id="mark" class="main" hidden>Mark 1</button>
+        <button id="stop" hidden>Stop</button>
+        <div id="pick" role="dialog" aria-labelledby="pick-title" hidden>
+          <p id="pick-title"></p>
+          <div id="pick-list"></div>
+          <button id="pick-none">Not on a point (time only)</button>
+        </div>
       </div>
     </main>
 
     <main id="end" class="page" hidden>
       <h1 id="end-title">Walk recorded</h1>
       <p id="end-about"></p>
+      <p id="marked"></p>
       <ul id="missing"></ul>
       <button id="save" class="main">Save the file</button>
       <p id="saved" class="note good" role="status" hidden></p>

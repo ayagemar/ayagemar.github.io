@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta name="theme-color" content="#F5F3FA" />
+    <meta name="robots" content="noindex" />
+    <title>GemAR · Record a walk</title>
+    <link rel="icon" type="image/svg+xml" href="/icon.svg" />
+    <script type="module" crossorigin src="/assets/record-CH6SwCuK.js"></script>
+    <link rel="modulepreload" crossorigin href="/assets/three-CtHGB8dB.js">
+    <link rel="modulepreload" crossorigin href="/assets/fonts-Mas2dOcW.js">
+    <link rel="stylesheet" crossorigin href="/assets/fonts-B6NcTUGE.css">
+    <link rel="stylesheet" crossorigin href="/assets/record-Cc8FfgpP.css">
+  <script id="vite-plugin-pwa:register-sw" src="/registerSW.js" defer></script></head>
+  <body>
+    <!-- The team's recording page (src/record/main.ts, docs/06): not a part of the app, no link leads here. -->
+    <main id="start" class="page">
+      <h1>Record a walk</h1>
+      <p>Keeps the camera's pictures and the phone's movement of one walk in one file, for the team's tests.</p>
+      <label>This walk is
+        <input id="name" type="text" maxlength="60" autocomplete="off" placeholder="29 m corridor, slow" />
+      </label>
+      <label id="phone-row" hidden>This phone is
+        <input id="phone" type="text" maxlength="60" autocomplete="off" placeholder="Samsung A52" />
+      </label>
+      <button id="with-ar" class="main" hidden>Record with AR</button>
+      <button id="with-camera" class="main">Record with the camera</button>
+      <p id="note" class="note" role="alert" hidden></p>
+      <ol>
+        <li>Hold the phone as when you follow the map.</li>
+        <li>Stand still for 5 seconds, then walk.</li>
+        <li>At each place we agreed on, stand still and tap <b>Mark</b>.</li>
+        <li><b>Stop</b>, <b>Save the file</b>, and send it to the team.</li>
+      </ol>
+      <section id="kept" hidden>
+        <h2>On this phone</h2>
+        <ul id="walks"></ul>
+      </section>
+      <p class="small">The file shows the place and the people the camera sees. It stays on this phone until you send it: only to the team, never to a public place. <span id="version"></span></p>
+    </main>
+
+    <main id="recording" hidden>
+      <video id="view" playsinline muted></video>
+      <div class="sheet">
+        <p id="says" role="status"></p>
+        <p id="numbers"></p>
+        <button id="mark" class="main">Mark 1</button>
+        <button id="stop">Stop</button>
+      </div>
+    </main>
+
+    <main id="end" class="page" hidden>
+      <h1 id="end-title">Walk recorded</h1>
+      <p id="end-about"></p>
+      <ul id="missing"></ul>
+      <button id="save" class="main">Save the file</button>
+      <p id="saved" class="note good" role="status" hidden></p>
+      <button id="again">Record another walk</button>
+    </main>
+  </body>
+</html>
